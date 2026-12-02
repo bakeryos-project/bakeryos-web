@@ -1,0 +1,1218 @@
+---
+import type { ImageMetadata } from "astro";
+import Layout from "../layouts/Layout.astro";
+import Navbar from "../components/Navbar.astro";
+import Background1 from "../assets/b-1.png";
+import Background2 from "../assets/b-2.png";
+import Background3 from "../assets/b-3.png";
+import {
+  Download,
+  ShieldCheck,
+  Terminal,
+  Copy,
+  Check,
+  Usb,
+  ArrowUpRight,
+  FileCheck,
+  Disc,
+  BookOpen,
+  TriangleAlert,
+  Cpu,
+  Monitor,
+  Package,
+  RefreshCw,
+  Code,
+  Wrench,
+  Feather,
+  Layers,
+  SlidersHorizontal,
+} from "@lucide/astro";
+
+interface ReleaseHighlight {
+  icon: typeof Monitor;
+  title: string;
+  detail: string;
+}
+
+interface Release {
+  id: string;
+  name: string;
+  edition: string;
+  version?: string;
+  architecture: string;
+  base: string;
+  channel: string;
+  desktop: string;
+  kernel: string;
+  bootMode: string;
+  license: string;
+  description?: string;
+  previewCaption?: string;
+  releasesUrl: string;
+  bugReportUrl?: string;
+  verifyCommand: string;
+  image?: ImageMetadata;
+  imageAlt?: string;
+  highlights?: ReleaseHighlight[];
+}
+
+const projectLinks = {
+  githubUrl: "https://github.com/bakeryos-project",
+  bugReportUrl: "https://github.com/bakeryos-project/bug-report",
+};
+
+const defaultHighlights: ReleaseHighlight[] = [
+  {
+    icon: Monitor,
+    title: "Customized GNOME Desktop",
+    detail: "Wayland session with consistent visual styling",
+  },
+  {
+    icon: Cpu,
+    title: "Linux Zen Kernel",
+    detail: "Tuned for responsive everyday desktop use",
+  },
+  {
+    icon: Package,
+    title: "Pacman, Flatpak & AppImage",
+    detail: "Arch repositories plus universal app support",
+  },
+  {
+    icon: RefreshCw,
+    title: "BakeryOS System Tools",
+    detail: "Integrated updater and project-maintained configs",
+  },
+];
+
+/**
+ * Release catalog for BakeryOS.
+ * Add new objects to this array to publish additional editions or versions.
+ */
+const releases: Release[] = [
+  {
+    id: "normal",
+    name: "BakeryOS",
+    edition: "Normal",
+    architecture: "x86_64 (64-bit)",
+    base: "Arch Linux",
+    channel: "Rolling Release",
+    desktop: "GNOME · Wayland",
+    kernel: "Linux Zen",
+    bootMode: "UEFI & BIOS",
+    license: "GPLv3",
+    description:
+      "The flagship everyday desktop image featuring a customized GNOME Wayland environment, the Linux Zen kernel, and curated defaults ready out of the box.",
+    previewCaption: "Normal Edition · Everyday GNOME Desktop",
+    releasesUrl: "https://repo.bakeryos.smtdfc.net/bakeryos.iso",
+    bugReportUrl: "https://github.com/bakeryos-project/bug-report",
+    verifyCommand: "sha256sum -c bakeryos-*.iso.sha256",
+    image: Background2,
+    imageAlt: "BakeryOS Normal desktop running fastfetch in GNOME Console",
+    highlights: defaultHighlights,
+  },
+  {
+    id: "dev",
+    name: "BakeryOS Developer",
+    edition: "Developer",
+    architecture: "x86_64 (64-bit)",
+    base: "Arch Linux",
+    channel: "Rolling Release",
+    desktop: "GNOME · Wayland",
+    kernel: "Linux Zen",
+    bootMode: "UEFI & BIOS",
+    license: "GPLv3",
+    description:
+      "Built for software engineers and system builders—pre-equipped with core development toolchains, build utilities, and a streamlined GNOME workflow.",
+    previewCaption: "Developer Edition · Build & Dev Workspace",
+    releasesUrl: "https://repo.bakeryos.smtdfc.net/bakeryos.iso",
+    bugReportUrl: "https://github.com/bakeryos-project/bug-report",
+    verifyCommand: "sha256sum -c bakeryos-*.iso.sha256",
+    image: Background3,
+    imageAlt:
+      "BakeryOS Developer desktop with code editor, meson build output, and fastfetch",
+    highlights: [
+      {
+        icon: Code,
+        title: "Developer-Ready Environment",
+        detail: "Pre-configured shell, Git, and core build essentials",
+      },
+      {
+        icon: Cpu,
+        title: "Linux Zen Kernel",
+        detail: "Responsive multitasking for local builds and workloads",
+      },
+      {
+        icon: Package,
+        title: "Full Package Ecosystem",
+        detail: "Native pacman repositories plus Flatpak & AppImage",
+      },
+      {
+        icon: Wrench,
+        title: "Integrated System Utilities",
+        detail: "Project-maintained updater and desktop tooling",
+      },
+    ],
+  },
+  {
+    id: "minimum",
+    name: "BakeryOS Minimum",
+    edition: "Minimum",
+    architecture: "x86_64 (64-bit)",
+    base: "Arch Linux",
+    channel: "Rolling Release",
+    desktop: "GNOME · Wayland",
+    kernel: "Linux Zen",
+    bootMode: "UEFI & BIOS",
+    license: "GPLv3",
+    description:
+      "A lean, stripped-back Arch-based installation image with only the essential GNOME desktop components—ideal when you want a clean base to tailor yourself.",
+    previewCaption: "Minimum Edition · Lean Base Desktop",
+    releasesUrl: "https://repo.bakeryos.smtdfc.net/bakeryos.iso",
+    bugReportUrl: "https://github.com/bakeryos-project/bug-report",
+    verifyCommand: "sha256sum -c bakeryos-*.iso.sha256",
+    image: Background1,
+    imageAlt: "BakeryOS Minimum clean GNOME desktop environment",
+    highlights: [
+      {
+        icon: Feather,
+        title: "Lean GNOME Base",
+        detail: "Essential Wayland desktop without extra bundled apps",
+      },
+      {
+        icon: Layers,
+        title: "Smaller Footprint",
+        detail: "Trimmed package set for faster setup and lower disk usage",
+      },
+      {
+        icon: SlidersHorizontal,
+        title: "Build Your Own Stack",
+        detail: "Install only the pacman or Flatpak software you want",
+      },
+      {
+        icon: RefreshCw,
+        title: "Arch Rolling Foundation",
+        detail: "Clean starting point with BakeryOS core configuration",
+      },
+    ],
+  },
+];
+
+const defaultRelease = releases[0];
+const defaultDescription =
+  defaultRelease.description ??
+  "Ready-to-boot live desktop image with customized GNOME, Wayland, Linux Zen kernel, and BakeryOS package tooling out of the box.";
+const defaultPreviewCaption =
+  defaultRelease.previewCaption ?? "Live Desktop & System Fetch";
+
+const serializedReleases = releases.map((item) => ({
+  id: item.id,
+  name: item.name,
+  edition: item.edition,
+  version: item.version ?? "",
+  architecture: item.architecture,
+  base: item.base,
+  channel: item.channel,
+  desktop: item.desktop,
+  kernel: item.kernel,
+  bootMode: item.bootMode,
+  license: item.license,
+  description: item.description ?? defaultDescription,
+  previewCaption: item.previewCaption ?? defaultPreviewCaption,
+  releasesUrl: item.releasesUrl,
+  bugReportUrl: item.bugReportUrl ?? projectLinks.bugReportUrl,
+  verifyCommand: item.verifyCommand,
+  imageSrc: (item.image ?? Background2).src,
+  imageAlt: item.imageAlt ?? `${item.name} ${item.edition} desktop preview`,
+}));
+
+const minimumSpecs = [
+  { label: "Processor", value: "64-bit (x86_64) dual-core, 2.0 GHz+" },
+  { label: "Memory", value: "4 GB RAM" },
+  { label: "Storage", value: "25 GB free disk space" },
+  { label: "Graphics", value: "OpenGL 3.3+ compatible GPU" },
+  { label: "Install Media", value: "4 GB+ USB flash drive" },
+];
+
+const recommendedSpecs = [
+  { label: "Processor", value: "64-bit (x86_64) quad-core or newer" },
+  { label: "Memory", value: "8 GB+ RAM" },
+  { label: "Storage", value: "50 GB+ SSD or NVMe" },
+  {
+    label: "Graphics",
+    value: "Hardware-accelerated GPU (Intel / AMD / NVIDIA)",
+  },
+  { label: "Network", value: "Active internet for rolling updates" },
+];
+
+const installSteps = [
+  {
+    step: "01",
+    title: "Download ISO",
+    description:
+      "Grab the latest x86_64 image and its .sha256 file from BakeryOS releases.",
+    icon: Download,
+  },
+  {
+    step: "02",
+    title: "Verify Checksum",
+    description:
+      "Confirm the file hash matches before writing it to your USB drive.",
+    icon: FileCheck,
+  },
+  {
+    step: "03",
+    title: "Flash USB Drive",
+    description:
+      "Write the image to a 4 GB+ USB stick with dd, Rufus, or Balena Etcher.",
+    icon: Usb,
+  },
+  {
+    step: "04",
+    title: "Boot & Install",
+    description:
+      "Start from USB, test the live desktop, and install after backing up data.",
+    icon: Disc,
+  },
+];
+---
+
+<Layout
+  title="Download — BakeryOS"
+  description="Download BakeryOS for x86_64 desktops. Built on Arch Linux with a customized GNOME desktop environment."
+>
+  <Navbar />
+
+  <!-- Hero + Flagship Download Card -->
+  <section class="relative overflow-hidden bg-white pt-14 pb-20 md:pt-20 md:pb-28 px-4">
+    <!-- Subtle ambient backdrop -->
+    <div class="pointer-events-none absolute inset-x-0 top-0 h-[32rem] bg-linear-to-b from-amber-50/70 via-amber-50/20 to-transparent"></div>
+    <div class="pointer-events-none absolute -top-28 left-1/2 -translate-x-1/2 w-[44rem] h-[22rem] rounded-full bg-linear-to-r from-amber-200/40 via-orange-200/30 to-amber-100/40 blur-3xl"></div>
+
+    <div class="relative max-w-6xl mx-auto">
+      <!-- Hero Header -->
+      <div class="max-w-3xl mx-auto text-center mb-12 md:mb-14">
+        <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-gray-950 leading-[1.08] mb-5">
+          Get{" "}
+          <span class="bg-linear-to-r from-amber-600 to-orange-600 bg-clip-text text-transparent">
+            BakeryOS
+          </span>
+          <br />
+          for your desktop.
+        </h1>
+
+        <p class="text-base sm:text-lg md:text-xl text-gray-600 max-w-2xl mx-auto leading-relaxed">
+          A cohesive GNOME desktop built on Arch Linux — combining
+          rolling-release flexibility with thoughtful defaults and integrated
+          system tools.
+        </p>
+      </div>
+
+      <!-- Edition / Version Selector (auto-shown when multiple releases exist) -->
+      {releases.length > 1 && (
+        <div class="flex justify-center mb-8">
+          <div
+            data-release-tablist
+            class="relative inline-flex flex-wrap items-center justify-center gap-1.5 p-1.5 rounded-full bg-amber-50/90 border border-amber-200/80 shadow-xs"
+            role="tablist"
+            aria-label="Select BakeryOS version or edition"
+          >
+            <span
+              data-release-indicator
+              aria-hidden="true"
+              class="pointer-events-none absolute top-0 left-0 rounded-full bg-gray-950 shadow-sm transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+            ></span>
+            {releases.map((item, idx) => (
+              <button
+                type="button"
+                role="tab"
+                aria-selected={idx === 0 ? "true" : "false"}
+                data-release-tab={item.id}
+                class={`release-tab relative z-10 inline-flex items-center gap-2 px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-colors duration-200 cursor-pointer ${
+                  idx === 0
+                    ? "text-white"
+                    : "text-gray-700 hover:text-amber-900"
+                }`}
+              >
+                <span>{item.edition}</span>
+                {item.version && (
+                  <span
+                    data-tab-version
+                    class={`px-2 py-0.5 rounded-full text-[11px] font-mono transition-colors duration-200 ${
+                      idx === 0
+                        ? "bg-amber-500 text-gray-950 font-bold"
+                        : "bg-amber-100 text-amber-800"
+                    }`}
+                  >
+                    {item.version}
+                  </span>
+                )}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+
+      <!-- Flagship Showcase Card -->
+      <div class="rounded-3xl bg-white border border-amber-200/80 shadow-2xl shadow-amber-950/5 overflow-hidden">
+        <div class="grid grid-cols-1 lg:grid-cols-12 items-stretch">
+          <!-- Left: Release Info & Primary Actions -->
+          <div class="lg:col-span-6 p-7 sm:p-10 lg:p-12 overflow-hidden flex">
+            <div
+              data-release-slide
+              class="w-full flex flex-col justify-between gap-8 will-change-transform"
+            >
+              <div class="space-y-6">
+                <div>
+                  <div class="flex flex-wrap items-center gap-2.5">
+                    <h2
+                      data-release-field="name"
+                      class="text-2xl sm:text-3xl font-extrabold text-gray-950 tracking-tight"
+                    >
+                      {defaultRelease.name}
+                    </h2>
+                    <span
+                      data-release-field="version"
+                      class={`px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 text-xs font-mono font-bold ${
+                        defaultRelease.version ? "" : "hidden"
+                      }`}
+                    >
+                      {defaultRelease.version}
+                    </span>
+                  </div>
+                  <p
+                    data-release-field="subtitle"
+                    class="text-amber-700 font-semibold mt-1"
+                  >
+                    {defaultRelease.edition} · {defaultRelease.architecture}
+                  </p>
+                </div>
+
+                <p
+                  data-release-field="description"
+                  class="text-gray-600 leading-relaxed"
+                >
+                  {defaultDescription}
+                </p>
+
+                <!-- Clean Metadata Strip -->
+                <dl class="grid grid-cols-2 gap-x-6 gap-y-4 pt-4 border-t border-amber-100">
+                  <div>
+                    <dt class="text-xs font-medium text-gray-500">Desktop</dt>
+                    <dd
+                      data-release-field="desktop"
+                      class="text-sm font-bold text-gray-900 mt-0.5"
+                    >
+                      {defaultRelease.desktop}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt class="text-xs font-medium text-gray-500">
+                      Base System
+                    </dt>
+                    <dd
+                      data-release-field="base"
+                      class="text-sm font-bold text-gray-900 mt-0.5"
+                    >
+                      {defaultRelease.base}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt class="text-xs font-medium text-gray-500">Kernel</dt>
+                    <dd
+                      data-release-field="kernel"
+                      class="text-sm font-bold text-gray-900 mt-0.5"
+                    >
+                      {defaultRelease.kernel}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt class="text-xs font-medium text-gray-500">Updates</dt>
+                    <dd
+                      data-release-field="channel"
+                      class="text-sm font-bold text-gray-900 mt-0.5"
+                    >
+                      {defaultRelease.channel}
+                    </dd>
+                  </div>
+                </dl>
+              </div>
+
+              <div class="space-y-3.5">
+                <div class="flex flex-col sm:flex-row gap-3">
+                  <a
+                    data-release-field="download-link"
+                    href={defaultRelease.releasesUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex justify-center items-center gap-2.5 px-7 py-3.5 rounded-full bg-linear-to-r from-amber-600 to-orange-600 text-white font-semibold shadow-lg shadow-orange-900/15 hover:scale-[1.02] active:scale-[0.98] transition-all shimmer-btn"
+                  >
+                    <Download class="w-4 h-4" />
+                    Download
+                  </a>
+
+                  <a
+                    href="#install-steps"
+                    class="inline-flex justify-center items-center gap-2 px-6 py-3.5 rounded-full bg-amber-50/70 border border-amber-200 text-amber-900 font-semibold hover:bg-amber-100/70 transition-colors"
+                  >
+                    <BookOpen class="w-4 h-4" />
+                    Install Guide
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Dark Desktop Showcase -->
+          <div class="lg:col-span-6 relative bg-gray-950 p-6 sm:p-10 flex flex-col justify-center overflow-hidden">
+            <div class="pointer-events-none absolute -top-20 -right-20 w-72 h-72 rounded-full bg-amber-500/20 blur-3xl"></div>
+            <div class="pointer-events-none absolute -bottom-24 -left-16 w-64 h-64 rounded-full bg-orange-500/20 blur-3xl"></div>
+
+            <div
+              data-release-slide
+              class="relative space-y-4 will-change-transform"
+            >
+              <div class="rounded-2xl overflow-hidden border border-white/15 shadow-2xl pulse-glow bg-gray-900">
+                <img
+                  data-release-field="image"
+                  src={(defaultRelease.image ?? Background2).src}
+                  alt={defaultRelease.imageAlt ?? "BakeryOS desktop preview"}
+                  class="w-full h-auto object-cover block"
+                />
+              </div>
+              <div class="flex items-center justify-between text-xs text-gray-400 px-1">
+                <span data-release-field="preview-caption">
+                  {defaultPreviewCaption}
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bento Strip: Checksum Verification + Included Highlights -->
+  <section class="px-4 pb-20 md:pb-24">
+    <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <!-- Verify Integrity Card (Dark) -->
+      <div
+        id="verify"
+        class="reveal lg:col-span-7 rounded-3xl bg-gray-950 text-white p-7 sm:p-9 border border-gray-800 flex flex-col justify-between gap-6 relative overflow-hidden"
+      >
+        <div class="pointer-events-none absolute -bottom-20 -right-16 w-56 h-56 rounded-full bg-amber-500/15 blur-3xl"></div>
+
+        <div class="relative space-y-3">
+          <div class="flex items-center justify-between gap-3">
+            <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-400">
+              <ShieldCheck class="w-4 h-4" />
+              Integrity Check
+            </span>
+            <span class="text-xs font-mono text-gray-400">SHA-256</span>
+          </div>
+
+          <h3 class="text-2xl font-bold tracking-tight">
+            Verify your ISO before flashing
+          </h3>
+
+          <p class="text-sm sm:text-base text-gray-300 leading-relaxed max-w-xl">
+            Download both the ISO and its accompanying{" "}
+            <code class="text-amber-300 font-mono">.sha256</code> file into the
+            same folder, then run:
+          </p>
+        </div>
+
+        <div
+          data-release-slide
+          class="relative flex items-center justify-between gap-3 rounded-2xl bg-white/[0.06] border border-white/10 px-4 py-3.5 will-change-transform"
+        >
+          <code
+            data-release-field="verify-cmd"
+            class="text-xs sm:text-sm font-mono text-gray-100 overflow-x-auto whitespace-nowrap"
+          >
+            {defaultRelease.verifyCommand}
+          </code>
+          <button
+            type="button"
+            data-copy-btn
+            data-release-field="verify-copy"
+            data-copy-text={defaultRelease.verifyCommand}
+            aria-label="Copy SHA-256 verification command"
+            class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold text-white transition-colors cursor-pointer"
+          >
+            <Copy class="w-3.5 h-3.5 copy-icon" />
+            <Check class="w-3.5 h-3.5 check-icon hidden text-amber-400" />
+            <span class="copy-label">Copy</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- What's Inside Card (Warm Amber) -->
+      <div class="reveal reveal-delay-1 lg:col-span-5 rounded-3xl bg-amber-50/70 border border-amber-200/70 p-7 sm:p-9 overflow-hidden">
+        <div data-release-slide class="will-change-transform">
+          <h3 class="text-xl font-bold text-gray-950 mb-5">
+            Included out of the box
+          </h3>
+
+          {releases.map((rel, relIdx) => {
+            const items = rel.highlights ?? defaultHighlights;
+            return (
+              <ul
+                data-release-highlights={rel.id}
+                class={`space-y-4 ${relIdx === 0 ? "" : "hidden"}`}
+              >
+                {items.map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <li class="flex items-start gap-3.5">
+                      <div class="w-9 h-9 rounded-xl bg-white border border-amber-200/80 text-amber-700 flex items-center justify-center shrink-0">
+                        <Icon class="w-4 h-4" />
+                      </div>
+                      <div>
+                        <div class="text-sm font-bold text-gray-900">
+                          {item.title}
+                        </div>
+                        <div class="text-xs sm:text-sm text-gray-600">
+                          {item.detail}
+                        </div>
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- System Requirements -->
+  <section
+    id="requirements"
+    class="px-4 py-20 md:py-24 bg-amber-50/40 border-y border-amber-100/80"
+  >
+    <div class="max-w-6xl mx-auto">
+      <div class="reveal max-w-2xl mx-auto text-center mb-14">
+        <h2 class="text-3xl sm:text-5xl font-extrabold text-gray-950 tracking-tight leading-tight mb-4">
+          System <span class="text-amber-700">Requirements</span>
+        </h2>
+        <p class="text-gray-600 text-base sm:text-lg leading-relaxed">
+          Make sure your machine meets the baseline hardware specs before
+          booting the live environment.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+        <!-- Minimum -->
+        <article class="reveal reveal-delay-1 rounded-3xl bg-white border border-amber-100 p-7 sm:p-9">
+          <div class="flex items-center justify-between mb-6">
+            <div>
+              <h3 class="text-xl font-bold text-gray-950">Minimum</h3>
+              <p class="text-sm text-gray-500 mt-0.5">
+                Baseline to boot and explore
+              </p>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-gray-100 text-gray-700 text-xs font-semibold">
+              Baseline
+            </span>
+          </div>
+
+          <dl class="divide-y divide-amber-100/80">
+            {minimumSpecs.map((item) => (
+              <div class="py-3.5 flex items-baseline justify-between gap-4 text-sm">
+                <dt class="font-semibold text-gray-700 shrink-0">
+                  {item.label}
+                </dt>
+                <dd class="text-gray-600 text-right">{item.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </article>
+
+        <!-- Recommended -->
+        <article class="reveal reveal-delay-2 rounded-3xl bg-white border-2 border-amber-300/90 p-7 sm:p-9 shadow-lg shadow-amber-900/5">
+          <div class="flex items-center justify-between mb-6">
+            <div>
+              <h3 class="text-xl font-bold text-gray-950">Recommended</h3>
+              <p class="text-sm text-gray-500 mt-0.5">
+                Smooth daily desktop &amp; dev workflow
+              </p>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-linear-to-r from-amber-600 to-orange-600 text-white text-xs font-bold">
+              Best Experience
+            </span>
+          </div>
+
+          <dl class="divide-y divide-amber-100/80">
+            {recommendedSpecs.map((item) => (
+              <div class="py-3.5 flex items-baseline justify-between gap-4 text-sm">
+                <dt class="font-semibold text-gray-900 shrink-0">
+                  {item.label}
+                </dt>
+                <dd class="text-gray-700 text-right font-medium">
+                  {item.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Installation Steps + USB Flashing Guide -->
+  <section id="install-steps" class="px-4 py-20 md:py-28">
+    <div class="max-w-6xl mx-auto">
+      <div class="reveal max-w-2xl mx-auto text-center mb-14">
+        <h2 class="text-3xl sm:text-5xl font-extrabold text-gray-950 tracking-tight leading-tight mb-4">
+          From ISO to <span class="text-amber-700">Desktop.</span>
+        </h2>
+        <p class="text-gray-600 text-base sm:text-lg leading-relaxed">
+          Prepare your bootable USB in four steps, then launch the live
+          environment to install.
+        </p>
+      </div>
+
+      <!-- 4-Step Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-10">
+        {installSteps.map((item, idx) => {
+          const Icon = item.icon;
+          const delayClass = `reveal-delay-${idx + 1}`;
+          return (
+            <article
+              class={`reveal ${delayClass} p-6 rounded-2xl bg-white border border-amber-100 hover:border-amber-300 hover:shadow-lg hover:shadow-amber-900/5 hover:-translate-y-1 transition-all duration-300`}
+            >
+              <div class="flex items-center justify-between mb-5">
+                <div class="w-11 h-11 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center">
+                  <Icon class="w-5 h-5" />
+                </div>
+                <span class="text-xs font-extrabold text-amber-700/70 tracking-widest font-mono">
+                  STEP {item.step}
+                </span>
+              </div>
+              <h3 class="text-lg font-bold text-gray-950 mb-2">{item.title}</h3>
+              <p class="text-sm text-gray-600 leading-relaxed">
+                {item.description}
+              </p>
+            </article>
+          );
+        })}
+      </div>
+
+      <!-- Interactive USB Flashing Terminal -->
+      <div class="reveal rounded-3xl bg-gray-950 text-white border border-gray-800 overflow-hidden shadow-2xl shadow-gray-950/15">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 px-6 py-4 border-b border-white/10 bg-white/[0.03]">
+          <div class="flex items-center gap-3">
+            <div class="flex items-center gap-2">
+              <Terminal class="w-4 h-4 text-amber-400" />
+              <span class="font-semibold text-sm">
+                Create a Bootable USB Drive
+              </span>
+            </div>
+          </div>
+
+          <div
+            data-os-tablist
+            class="relative inline-flex p-1 rounded-full bg-white/10 self-start sm:self-auto"
+            role="tablist"
+            aria-label="Operating system flashing instructions"
+          >
+            <span
+              data-os-indicator
+              aria-hidden="true"
+              class="pointer-events-none absolute top-0 left-0 rounded-full bg-amber-500 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+            ></span>
+            <button
+              type="button"
+              role="tab"
+              aria-selected="true"
+              data-os-tab="linux"
+              class="os-tab relative z-10 px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-gray-950 transition-colors duration-200 cursor-pointer"
+            >
+              Linux
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-os-tab="windows"
+              class="os-tab relative z-10 px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-gray-300 hover:text-white transition-colors duration-200 cursor-pointer"
+            >
+              Windows
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-os-tab="macos"
+              class="os-tab relative z-10 px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-gray-300 hover:text-white transition-colors duration-200 cursor-pointer"
+            >
+              macOS
+            </button>
+          </div>
+        </div>
+
+        <div class="p-6 sm:p-8 overflow-hidden">
+          <!-- Linux -->
+          <div data-os-panel="linux" class="os-panel space-y-4">
+            <p class="text-sm text-gray-300 leading-relaxed">
+              List disks with{" "}
+              <code class="text-amber-300 font-mono">lsblk</code>, then write
+              the ISO directly to your USB device (replace{" "}
+              <code class="text-amber-300 font-mono">/dev/sdX</code> with your
+              USB disk, not a partition):
+            </p>
+            <div class="flex items-start sm:items-center justify-between gap-3 rounded-2xl bg-black/50 border border-white/10 p-4">
+              <pre class="text-xs sm:text-sm font-mono text-gray-100 overflow-x-auto leading-relaxed"><code>lsblk
+sudo dd bs=4M if=bakeryos-x86_64.iso of=/dev/sdX status=progress oflag=sync</code></pre>
+              <button
+                type="button"
+                data-copy-btn
+                data-copy-text="sudo dd bs=4M if=bakeryos-x86_64.iso of=/dev/sdX status=progress oflag=sync"
+                aria-label="Copy Linux dd command"
+                class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold text-white transition-colors cursor-pointer"
+              >
+                <Copy class="w-3.5 h-3.5 copy-icon" />
+                <Check class="w-3.5 h-3.5 check-icon hidden text-amber-400" />
+                <span class="copy-label">Copy</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Windows -->
+          <div data-os-panel="windows" class="os-panel hidden space-y-4">
+            <p class="text-sm text-gray-300 leading-relaxed">
+              Use <strong class="text-white">Rufus</strong> or{" "}
+              <strong class="text-white">Balena Etcher</strong> to flash the
+              BakeryOS ISO to a 4 GB+ USB drive:
+            </p>
+            <ol class="space-y-2 text-sm text-gray-300 list-decimal list-inside">
+              <li>
+                Insert a 4 GB+ USB drive (all existing data on it will be
+                erased).
+              </li>
+              <li>
+                Select the downloaded BakeryOS{" "}
+                <code class="text-amber-300 font-mono">.iso</code> file.
+              </li>
+              <li>
+                If using Rufus, choose{" "}
+                <strong class="text-white">DD Image mode</strong> when prompted.
+              </li>
+              <li>
+                Flash the drive, then reboot into your firmware boot menu.
+              </li>
+            </ol>
+          </div>
+
+          <!-- macOS -->
+          <div data-os-panel="macos" class="os-panel hidden space-y-4">
+            <p class="text-sm text-gray-300 leading-relaxed">
+              Identify your USB drive with{" "}
+              <code class="text-amber-300 font-mono">diskutil list</code>,
+              unmount it, and write the image (replace{" "}
+              <code class="text-amber-300 font-mono">diskN</code>):
+            </p>
+            <div class="flex items-start sm:items-center justify-between gap-3 rounded-2xl bg-black/50 border border-white/10 p-4">
+              <pre class="text-xs sm:text-sm font-mono text-gray-100 overflow-x-auto leading-relaxed"><code>diskutil list
+diskutil unmountDisk /dev/diskN
+sudo dd if=bakeryos-x86_64.iso of=/dev/rdiskN bs=4m status=progress</code></pre>
+              <button
+                type="button"
+                data-copy-btn
+                data-copy-text="diskutil unmountDisk /dev/diskN && sudo dd if=bakeryos-x86_64.iso of=/dev/rdiskN bs=4m status=progress"
+                aria-label="Copy macOS dd command"
+                class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold text-white transition-colors cursor-pointer"
+              >
+                <Copy class="w-3.5 h-3.5 copy-icon" />
+                <Check class="w-3.5 h-3.5 check-icon hidden text-amber-400" />
+                <span class="copy-label">Copy</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Safety Callout -->
+          <div class="mt-6 flex items-start gap-3 rounded-2xl bg-amber-500/10 border border-amber-500/20 px-4 py-3 text-xs sm:text-sm text-amber-200">
+            <TriangleAlert class="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+            <span>
+              Always double-check your target USB device and back up important
+              files on your computer before modifying disk partitions.
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Support CTA -->
+  <section class="px-4 pb-20 md:pb-28">
+    <div class="max-w-5xl mx-auto relative overflow-hidden rounded-3xl bg-gray-950 px-6 py-14 sm:px-12 sm:py-16 text-center">
+      <div class="pointer-events-none absolute -top-24 -left-20 w-72 h-72 rounded-full bg-amber-500/20 blur-3xl"></div>
+      <div class="pointer-events-none absolute -bottom-24 -right-20 w-72 h-72 rounded-full bg-orange-500/20 blur-3xl"></div>
+
+      <div class="reveal relative max-w-2xl mx-auto">
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight mb-4">
+          Need Help or Found an <span class="text-amber-400">Issue?</span>
+        </h2>
+        <p class="text-gray-300 text-base sm:text-lg leading-relaxed mb-8">
+          Explore the BakeryOS source repositories, follow updates, or report
+          hardware and installer issues on GitHub.
+        </p>
+
+        <div class="flex flex-col sm:flex-row justify-center gap-4">
+          <a
+            href={projectLinks.githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex justify-center items-center gap-2 px-7 py-3.5 rounded-full bg-linear-to-r from-amber-500 to-orange-500 text-gray-950 font-bold hover:scale-[1.02] transition-transform shimmer-btn"
+          >
+            Explore on GitHub
+            <ArrowUpRight class="w-4 h-4" />
+          </a>
+          <a
+            data-release-field="bug-link"
+            href={defaultRelease.bugReportUrl ?? projectLinks.bugReportUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex justify-center items-center gap-2 px-7 py-3.5 rounded-full border border-white/20 text-white font-semibold hover:bg-white/10 transition-colors shimmer-btn"
+          >
+            Report a Bug
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script
+    type="application/json"
+    id="releases-data"
+    set:html={JSON.stringify(serializedReleases)}
+  />
+</Layout>
+
+<script>
+  interface ClientRelease {
+    id: string;
+    name: string;
+    edition: string;
+    version: string;
+    architecture: string;
+    base: string;
+    channel: string;
+    desktop: string;
+    kernel: string;
+    bootMode: string;
+    license: string;
+    description: string;
+    previewCaption: string;
+    releasesUrl: string;
+    bugReportUrl: string;
+    verifyCommand: string;
+    imageSrc: string;
+    imageAlt: string;
+  }
+
+  const prefersReducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  ).matches;
+
+  const moveIndicator = (
+    indicator: HTMLElement | null,
+    activeTab: HTMLElement | undefined,
+    instant = false,
+  ) => {
+    if (!indicator || !activeTab) return;
+    if (instant || prefersReducedMotion) {
+      indicator.style.transition = "none";
+    }
+    indicator.style.width = `${activeTab.offsetWidth}px`;
+    indicator.style.height = `${activeTab.offsetHeight}px`;
+    indicator.style.transform = `translate(${activeTab.offsetLeft}px, ${activeTab.offsetTop}px)`;
+    if (instant || prefersReducedMotion) {
+      // Force reflow so subsequent transitions animate smoothly
+      void indicator.offsetWidth;
+      indicator.style.transition = "";
+    }
+  };
+
+  // Release / version switcher
+  const releasesDataEl = document.getElementById("releases-data");
+  const releasesList: ClientRelease[] = releasesDataEl?.textContent
+    ? JSON.parse(releasesDataEl.textContent)
+    : [];
+  const releaseTabs = Array.from(
+    document.querySelectorAll<HTMLButtonElement>("[data-release-tab]"),
+  );
+  const releaseIndicator = document.querySelector<HTMLElement>(
+    "[data-release-indicator]",
+  );
+  const releaseSlideEls = Array.from(
+    document.querySelectorAll<HTMLElement>("[data-release-slide]"),
+  );
+
+  let currentReleaseIndex = 0;
+  let releaseSwitchToken = 0;
+  let activeReleaseAnimations: Animation[] = [];
+
+  const updateReleaseFields = (rel: ClientRelease) => {
+    const setText = (field: string, value: string) => {
+      const el = document.querySelector(`[data-release-field="${field}"]`);
+      if (el) el.textContent = value;
+    };
+
+    setText("name", rel.name);
+    setText("subtitle", `${rel.edition} · ${rel.architecture}`);
+    setText("description", rel.description);
+    setText("desktop", rel.desktop);
+    setText("base", rel.base);
+    setText("kernel", rel.kernel);
+    setText("channel", rel.channel);
+    setText("preview-caption", rel.previewCaption);
+    setText("verify-cmd", rel.verifyCommand);
+
+    document
+      .querySelectorAll<HTMLElement>("[data-release-highlights]")
+      .forEach((list) => {
+        list.classList.toggle(
+          "hidden",
+          list.dataset.releaseHighlights !== rel.id,
+        );
+      });
+
+    const versionEl = document.querySelector('[data-release-field="version"]');
+    if (versionEl) {
+      versionEl.textContent = rel.version;
+      versionEl.classList.toggle("hidden", !rel.version);
+    }
+
+    const downloadLink = document.querySelector<HTMLAnchorElement>(
+      '[data-release-field="download-link"]',
+    );
+    if (downloadLink) downloadLink.href = rel.releasesUrl;
+
+    const bugLink = document.querySelector<HTMLAnchorElement>(
+      '[data-release-field="bug-link"]',
+    );
+    if (bugLink) bugLink.href = rel.bugReportUrl;
+
+    const verifyCopyBtn = document.querySelector<HTMLButtonElement>(
+      '[data-release-field="verify-copy"]',
+    );
+    if (verifyCopyBtn) verifyCopyBtn.dataset.copyText = rel.verifyCommand;
+
+    const previewImg = document.querySelector<HTMLImageElement>(
+      '[data-release-field="image"]',
+    );
+    if (previewImg) {
+      previewImg.src = rel.imageSrc;
+      previewImg.alt = rel.imageAlt;
+    }
+  };
+
+  const setActiveReleaseTab = (id: string, instantIndicator = false) => {
+    let activeTab: HTMLButtonElement | undefined;
+
+    releaseTabs.forEach((tab) => {
+      const active = tab.dataset.releaseTab === id;
+      if (active) activeTab = tab;
+
+      tab.setAttribute("aria-selected", String(active));
+      tab.classList.toggle("text-white", active);
+      tab.classList.toggle("text-gray-700", !active);
+      tab.classList.toggle("hover:text-amber-900", !active);
+
+      const badge = tab.querySelector("[data-tab-version]");
+      if (badge) {
+        badge.classList.toggle("bg-amber-500", active);
+        badge.classList.toggle("text-gray-950", active);
+        badge.classList.toggle("font-bold", active);
+        badge.classList.toggle("bg-amber-100", !active);
+        badge.classList.toggle("text-amber-800", !active);
+      }
+    });
+
+    moveIndicator(releaseIndicator, activeTab, instantIndicator);
+  };
+
+  const switchRelease = async (nextIndex: number, animate = true) => {
+    const rel = releasesList[nextIndex];
+    if (!rel) return;
+
+    const direction = nextIndex >= currentReleaseIndex ? 1 : -1;
+    currentReleaseIndex = nextIndex;
+    setActiveReleaseTab(rel.id, !animate);
+
+    if (!animate || prefersReducedMotion || releaseSlideEls.length === 0) {
+      updateReleaseFields(rel);
+      return;
+    }
+
+    const token = ++releaseSwitchToken;
+    activeReleaseAnimations.forEach((anim) => anim.cancel());
+    activeReleaseAnimations = [];
+
+    const outAnimations = releaseSlideEls.map((el) =>
+      el.animate(
+        [
+          { opacity: 1, transform: "translateX(0px)" },
+          { opacity: 0, transform: `translateX(${-28 * direction}px)` },
+        ],
+        {
+          duration: 150,
+          easing: "cubic-bezier(0.4, 0, 1, 1)",
+          fill: "forwards",
+        },
+      ),
+    );
+    activeReleaseAnimations = outAnimations;
+
+    try {
+      await Promise.all(outAnimations.map((a) => a.finished));
+    } catch {
+      // Cancelled by a newer click
+    }
+
+    if (token !== releaseSwitchToken) return;
+
+    updateReleaseFields(rel);
+
+    const inAnimations = releaseSlideEls.map((el) =>
+      el.animate(
+        [
+          { opacity: 0, transform: `translateX(${32 * direction}px)` },
+          { opacity: 1, transform: "translateX(0px)" },
+        ],
+        {
+          duration: 300,
+          easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+          fill: "both",
+        },
+      ),
+    );
+    activeReleaseAnimations = inAnimations;
+
+    try {
+      await Promise.all(inAnimations.map((a) => a.finished));
+      if (token === releaseSwitchToken) {
+        inAnimations.forEach((a) => a.cancel());
+      }
+    } catch {
+      // Cancelled by a newer click
+    }
+  };
+
+  if (releasesList.length > 1) {
+    const urlEdition = new URLSearchParams(window.location.search).get(
+      "edition",
+    );
+    const initialIndex = urlEdition
+      ? releasesList.findIndex((r) => r.id === urlEdition)
+      : 0;
+    const startIndex = initialIndex >= 0 ? initialIndex : 0;
+
+    switchRelease(startIndex, false);
+    requestAnimationFrame(() => {
+      moveIndicator(releaseIndicator, releaseTabs[currentReleaseIndex], true);
+    });
+
+    releaseTabs.forEach((tab, idx) => {
+      tab.addEventListener("click", () => {
+        if (idx === currentReleaseIndex) return;
+        switchRelease(idx, true);
+      });
+    });
+
+    window.addEventListener("resize", () => {
+      moveIndicator(releaseIndicator, releaseTabs[currentReleaseIndex], true);
+    });
+  }
+
+  // Copy buttons
+  document
+    .querySelectorAll<HTMLButtonElement>("[data-copy-btn]")
+    .forEach((btn) => {
+      let resetTimer: number | undefined;
+
+      btn.addEventListener("click", async () => {
+        const text = btn.dataset.copyText;
+        if (!text) return;
+
+        try {
+          await navigator.clipboard.writeText(text);
+          const copyIcon = btn.querySelector(".copy-icon");
+          const checkIcon = btn.querySelector(".check-icon");
+          const label = btn.querySelector(".copy-label");
+
+          copyIcon?.classList.add("hidden");
+          checkIcon?.classList.remove("hidden");
+          if (label) label.textContent = "Copied";
+
+          window.clearTimeout(resetTimer);
+          resetTimer = window.setTimeout(() => {
+            copyIcon?.classList.remove("hidden");
+            checkIcon?.classList.add("hidden");
+            if (label) label.textContent = "Copy";
+          }, 1800);
+        } catch {
+          // Clipboard API unavailable
+        }
+      });
+    });
+
+  // USB flashing OS tabs
+  const osTabs = Array.from(
+    document.querySelectorAll<HTMLButtonElement>("[data-os-tab]"),
+  );
+  const osPanels = Array.from(
+    document.querySelectorAll<HTMLElement>("[data-os-panel]"),
+  );
+  const osIndicator = document.querySelector<HTMLElement>(
+    "[data-os-indicator]",
+  );
+  let currentOsIndex = 0;
+
+  requestAnimationFrame(() => {
+    moveIndicator(osIndicator, osTabs[currentOsIndex], true);
+  });
+
+  window.addEventListener("resize", () => {
+    moveIndicator(osIndicator, osTabs[currentOsIndex], true);
+  });
+
+  osTabs.forEach((tab, nextIndex) => {
+    tab.addEventListener("click", () => {
+      const target = tab.dataset.osTab;
+      if (!target || nextIndex === currentOsIndex) return;
+
+      const direction = nextIndex > currentOsIndex ? 1 : -1;
+      currentOsIndex = nextIndex;
+
+      osTabs.forEach((t) => {
+        const active = t === tab;
+        t.setAttribute("aria-selected", String(active));
+        t.classList.toggle("text-gray-950", active);
+        t.classList.toggle("text-gray-300", !active);
+        t.classList.toggle("hover:text-white", !active);
+      });
+
+      moveIndicator(osIndicator, tab);
+
+      osPanels.forEach((panel) => {
+        const isTarget = panel.dataset.osPanel === target;
+        panel.classList.toggle("hidden", !isTarget);
+        if (isTarget && !prefersReducedMotion) {
+          panel.animate(
+            [
+              { opacity: 0, transform: `translateX(${24 * direction}px)` },
+              { opacity: 1, transform: "translateX(0px)" },
+            ],
+            {
+              duration: 240,
+              easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+            },
+          );
+        }
+      });
+    });
+  });
+</script>

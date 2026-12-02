@@ -1,50 +1,46 @@
+---
+const pathname = Astro.url.pathname.replace(/\/+$/, "") || "/";
+
+const navItems = [
+    { href: "/", label: "Home" },
+    { href: "/download", label: "Download" },
+    { href: "/guides", label: "Guides" },
+    { href: "/about", label: "About Us" },
+];
+
+const isActive = (href: string) =>
+    href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
+---
+
 <nav
     class="flex items-center justify-between px-6 py-3 bg-white/80 backdrop-blur-md shadow-sm border-b border-amber-100 sticky top-0 z-50 transition-all duration-300"
     id="main-navbar"
 >
-    <div class="flex items-center gap-2 cursor-pointer">
-        <h2 class="text-xl font-bold bg-linear-to-r from-amber-700 to-orange-600 bg-clip-text text-transparent">
+    <a href="/" class="flex items-center gap-2 cursor-pointer">
+        <span class="text-xl font-bold bg-linear-to-r from-amber-700 to-orange-600 bg-clip-text text-transparent">
             BakeryOS
-        </h2>
-    </div>
+        </span>
+    </a>
 
     <div>
-        <ul class="flex items-center gap-2 md:gap-4 ml-auto font-medium text-gray-700">
-            <li>
-                <a
-                    href="/"
-                    class="px-4 py-2 rounded-full transition-all duration-200 ease-in-out hover:bg-amber-50 hover:text-amber-700 block"
-                >
-                    Home
-                </a>
-            </li>
-            <li>
-                <a
-                    href="/download"
-                    class="px-4 py-2 rounded-full transition-all duration-200 ease-in-out hover:bg-amber-50 hover:text-amber-700 block"
-                >
-                    Download
-                </a>
-            </li>
-            <li>
-                <a
-                    href="/guides"
-                    class="px-4 py-2 rounded-full transition-all duration-200 ease-in-out hover:bg-amber-50 hover:text-amber-700 block"
-                >
-                    Guides
-                </a>
-            </li>
-            <li>
-                <a
-                    href="/about"
-                    class="px-4 py-2 rounded-full transition-all duration-200 ease-in-out hover:bg-amber-50 hover:text-amber-700 block"
-                >
-                    About Us
-                </a>
-            </li>
+        <ul class="flex items-center gap-1 md:gap-3 ml-auto font-medium text-gray-700">
+            {
+                navItems.map((item) => (
+                    <li>
+                        <a
+                            href={item.href}
+                            aria-current={isActive(item.href) ? "page" : undefined}
+                            class={`px-3.5 sm:px-4 py-2 rounded-full transition-all duration-200 ease-in-out block text-sm sm:text-base ${
+                                isActive(item.href)
+                                    ? "bg-amber-50 text-amber-800 font-semibold border border-amber-200/80"
+                                    : "hover:bg-amber-50 hover:text-amber-700"
+                            }`}
+                        >
+                            {item.label}
+                        </a>
+                    </li>
+                ))
+            }
         </ul>
     </div>
 </nav>
-<script>
-    const mainNavbar = document.getElementById("main-navbar");
-</script>
